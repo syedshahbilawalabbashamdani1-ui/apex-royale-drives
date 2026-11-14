@@ -49,7 +49,6 @@ function useMagnetic(strength: number) {
     y: springY,
     onPointerMove,
     onPointerLeave,
-    disabled: !!reduce,
   };
 }
 
@@ -72,7 +71,7 @@ export function MagneticLink({
 
   return (
     <motion.div
-      style={m.disabled ? undefined : { x: m.x, y: m.y }}
+      style={{ x: m.x, y: m.y }}
       onPointerMove={m.onPointerMove}
       onPointerLeave={m.onPointerLeave}
       className="inline-flex"
@@ -105,7 +104,7 @@ export function MagneticButton({
 
   return (
     <motion.div
-      style={m.disabled ? undefined : { x: m.x, y: m.y }}
+      style={{ x: m.x, y: m.y }}
       onPointerMove={m.onPointerMove}
       onPointerLeave={m.onPointerLeave}
       className="inline-flex"

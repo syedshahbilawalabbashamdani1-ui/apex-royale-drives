@@ -2,7 +2,6 @@
 
 import PageSection from "@/components/layout/PageSection";
 import { useCallback, useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { RATING } from "@/lib/constants";
 import { Reveal } from "@/components/motion/Reveal";
@@ -82,7 +81,6 @@ function initials(name: string) {
 }
 
 export default function GoogleReviews() {
-  const reduce = useReducedMotion();
   const [page, setPage] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3);
 
@@ -156,7 +154,7 @@ export default function GoogleReviews() {
             <div
               className={cn(
                 "flex",
-                reduce ? "" : "transition-transform duration-500 ease-out"
+                "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out"
               )}
               style={{
                 transform: `translateX(-${activePage * (100 / visibleCount)}%)`,

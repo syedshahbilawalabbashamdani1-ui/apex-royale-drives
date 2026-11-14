@@ -1,13 +1,19 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
  * Scroll-triggered entrance. Isolated as a client leaf so server components
- * can stay static. Collapses to a plain render under prefers-reduced-motion.
+ * can stay static.
+ *
+ * The render tree is deliberately identical on the server and the client.
+ * Branching on `useReducedMotion` swaps element types after hydration, which
+ * React reports as a mismatch and can leave authored inline styles behind.
+ * MotionConfig reducedMotion="user" and the CSS media query handle the
+ * preference instead.
  */
 export function Reveal({
   children,
@@ -20,13 +26,7 @@ export function Reveal({
   className?: string;
   as?: "div" | "section" | "li" | "article";
 }) {
-  const reduce = useReducedMotion();
   const Tag = motion[as];
-
-  if (reduce) {
-    const Plain = as;
-    return <Plain className={className}>{children}</Plain>;
-  }
 
   return (
     <Tag
@@ -51,7 +51,6 @@ export function RevealGroup({
   className?: string;
   stagger?: number;
 }) {
-  const reduce = useReducedMotion();
   const variants: Variants = {
     hidden: {},
     shown: { transition: { staggerChildren: stagger } },
@@ -61,7 +60,7 @@ export function RevealGroup({
     <motion.div
       className={className}
       variants={variants}
-      initial={reduce ? false : "hidden"}
+      initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.2 }}
     >
@@ -79,13 +78,6 @@ export function RevealItem({
   className?: string;
   as?: "div" | "li" | "article";
 }) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    const Plain = as;
-    return <Plain className={className}>{children}</Plain>;
-  }
-
   const Tag = motion[as];
 
   return (

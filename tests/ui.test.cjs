@@ -47,6 +47,16 @@ test('header retains its compact navigation menu', () => {
   assert.match(html, /href="\/fleet" aria-current="page"/);
 });
 
+test('hero content is visible in server markup and does not depend on animation', () => {
+  const Component = load('components/sections/Hero').default;
+  const html = renderToStaticMarkup(React.createElement(Component));
+  assert.ok(html.includes('id="hero-heading"'));
+  assert.ok(html.includes('Drive the car'));
+  assert.ok(html.includes('href="/booking"'));
+  assert.ok(html.includes('hero-rise'));
+  assert.ok(!/opacity:\s*0/.test(html), 'Hero must not ship hidden behind an animation');
+});
+
 test('fleet category rendering includes only matching vehicles', () => {
   const Component = load('app/fleet/FleetView').default;
   const { cars } = load('lib/cars');

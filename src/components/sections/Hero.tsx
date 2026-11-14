@@ -1,24 +1,16 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import HeroVehicle from "./HeroVehicle";
 import { MagneticLink } from "@/components/motion/Magnetic";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+/*
+  The entrance is CSS-only and scoped to no-preference motion. Server-rendered
+  HTML is fully visible, so the hero cannot be stranded at opacity 0 by a
+  hydration mismatch, blocked JavaScript or reduced-motion settings.
+*/
+const rise = (delay: number): CSSProperties => ({ animationDelay: `${delay}s` });
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-
-  const rise = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 26 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay, ease: EASE },
-        };
-
   return (
     <section
       className="relative flex items-center overflow-hidden"
@@ -28,32 +20,32 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-5 sm:gap-8 lg:gap-10 items-center">
           {/* Copy */}
           <div className="max-w-xl">
-            <motion.p
-              {...rise(0)}
-              className="text-xs uppercase tracking-[0.18em] text-muted mb-4"
+            <p
+              style={rise(0)}
+              className="hero-rise text-xs uppercase tracking-[0.18em] text-muted mb-4"
             >
               Rent a car in Islamabad and Rawalpindi
-            </motion.p>
+            </p>
 
-            <motion.h1
-              {...rise(0.08)}
+            <h1
+              style={rise(0.08)}
               id="hero-heading"
-              className="text-5xl sm:text-6xl lg:text-7xl font-medium leading-[0.95] tracking-[-0.03em]"
+              className="hero-rise text-5xl sm:text-6xl lg:text-7xl font-medium leading-[0.95] tracking-[-0.03em]"
             >
               Drive the car
               <br />
               you actually want
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              {...rise(0.16)}
-              className="mt-5 text-lg text-muted leading-relaxed max-w-[46ch]"
+            <p
+              style={rise(0.16)}
+              className="hero-rise mt-5 text-lg text-muted leading-relaxed max-w-[46ch]"
             >
               Seven vehicles, all with a professional driver. Daily rates,
               confirmed on WhatsApp in minutes.
-            </motion.p>
+            </p>
 
-            <motion.div {...rise(0.24)} className="mt-6 flex flex-wrap gap-3">
+            <div style={rise(0.24)} className="hero-rise mt-6 flex flex-wrap gap-3">
               <MagneticLink href="/booking" strength={0.2}>
                 Book your vehicle
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -61,18 +53,13 @@ export default function Hero() {
               <MagneticLink href="/fleet" variant="ghost" strength={0.2}>
                 See the fleet
               </MagneticLink>
-            </motion.div>
+            </div>
           </div>
 
           {/* Audi hero image */}
-          <motion.div
-            className="relative aspect-[16/9] lg:aspect-[5/4]"
-            initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, delay: 0.15, ease: EASE }}
-          >
+          <div className="hero-image-enter relative aspect-[16/9] lg:aspect-[5/4]">
             <HeroVehicle className="absolute inset-0" />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

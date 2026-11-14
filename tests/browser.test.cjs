@@ -231,6 +231,16 @@ test('browser: draft recovery, validation, custom dialog, request flow and respo
       assert.ok(painted.red > 10 && painted.neutral > 100, `Logo actually paints in ${theme} mode at ${width}px: ${JSON.stringify(painted)}`);
       fs.writeFileSync(path.join(output, `booking-${width}-${theme}.png`), Buffer.from(screenshot.data, 'base64'));
     }
+    // Reduced motion previously left the hero at opacity 0 forever because the
+    // client dropped the animation while React kept the server inline style.
+    await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await navigate('/');
+    assert.equal(await evaluate(`matchMedia('(prefers-reduced-motion: reduce)').matches`), true);
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('#hero-heading')).opacity`), '1');
+    assert.equal(await evaluate(`document.querySelector('#hero-heading').getBoundingClientRect().height > 0`), true);
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('main a[href="/booking"]').parentElement).opacity`), '1');
+    await cdp('Emulation.setEmulatedMedia', { features: [] });
+
     assert.deepEqual(errors, [], 'No uncaught browser exceptions');
   } finally {
     if (socket) socket.close();
