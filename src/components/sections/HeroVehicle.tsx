@@ -19,6 +19,7 @@ export default function HeroVehicle({ className }: { className?: string }) {
             fill
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="object-contain select-none"
+            quality={95}
             draggable={false}
             preload
           />

@@ -60,7 +60,7 @@
     --color-accent-ref: #e8391d;
     /* Small labels use neutral ink; #E8391D is the only brand accent. */
     --color-accent-ink-ref: var(--color-text-ref);
-    --color-accent-contrast-ref: #000000;
+    --color-accent-contrast-ref: #ffffff;
     --color-line-ref: #e5e5e5;
     --color-error-ref: #b91c1c;
 
@@ -102,7 +102,7 @@
     --color-muted-ref: #a5a5a5;
     --color-accent-ref: #e8391d;
     --color-accent-ink-ref: var(--color-text-ref);
-    --color-accent-contrast-ref: #000000;
+    --color-accent-contrast-ref: #ffffff;
     --color-line-ref: #24232a;
     --color-error-ref: #fca5a5;
 
