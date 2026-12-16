@@ -16,7 +16,7 @@ interface PageHeaderProps {
 /** Shared page introduction with entrance motion and a Home breadcrumb. */
 export default function PageHeader({ title, description, breadcrumb, width = "wide", align = "center" }: PageHeaderProps) {
   return (
-    <header className="bg-surface-2 page-intro">
+    <header className="border-b border-line bg-surface-2 page-intro">
       <div className={cn("w-full mx-auto px-4 sm:px-6 lg:px-8", width === "reading" ? "max-w-4xl" : "max-w-7xl")}>
         {breadcrumb && (
           <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">

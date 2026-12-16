@@ -53,7 +53,7 @@
 
     --color-background-ref: #ffffff;
     --color-surface-ref: #ffffff;
-    --color-surface-2-ref: #f9fafb;
+    --color-surface-2-ref: #ffffff;
     --color-surface-hover-ref: #f3f4f6;
     --color-text-ref: #111111;
     --color-muted-ref: #555555;
@@ -95,8 +95,8 @@
     color-scheme: dark;
 
     --color-background-ref: #000000;
-    --color-surface-ref: #010101;
-    --color-surface-2-ref: #1e1e1e;
+    --color-surface-ref: #000000;
+    --color-surface-2-ref: #000000;
     --color-surface-hover-ref: #2a2a2a;
     --color-text-ref: #ffffff;
     --color-muted-ref: #a5a5a5;
@@ -115,7 +115,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
 
     /* Single source of truth for the fixed header. Both the main offset and
        full-height sections derive from this, so they cannot drift apart. */

@@ -3,6 +3,7 @@
 import {
   Suspense,
   useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -122,28 +123,51 @@ export default function CarScene({
 }) {
   const reduced = useReducedMotion();
   const [hovered, setHovered] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [contextLost, setContextLost] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
   const dark = theme === "dark";
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleCreated = useCallback(() => {
     onReady?.();
   }, [onReady]);
 
+  if (contextLost) {
+    return null;
+  }
+
   return (
     <div
       ref={wrapRef}
+      aria-hidden="true"
       className="absolute inset-0"
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       style={{ cursor: "grab", touchAction: "pan-y" }}
     >
       <Canvas
+        frameloop={inView ? "always" : "never"}
         dpr={[1, 1.75]}
         gl={{ antialias: true, alpha: true }}
         camera={{ position: [5.6, 2.5, 7.4], fov: 32 }}
         onCreated={({ gl }) => {
           gl.setClearColor(new THREE.Color(0x000000), 0);
+          gl.domElement.addEventListener("webglcontextlost", (e) => {
+            e.preventDefault();
+            setContextLost(true);
+          });
           handleCreated();
         }}
       >
